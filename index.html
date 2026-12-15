@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="개발자 최윤하의 포트폴리오. 우리두리정산, WON ATTACK, 음원 흥행 예측 연구와 서버 개발 경험을 소개합니다.">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>최윤하 | 개발 포트폴리오</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">Y</span><span>최윤하</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="#projects">프로젝트</a>
+        <a href="#experience">기술 경험</a>
+        <a class="nav-github" href="https://github.com/yunha21">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="intro-title">
+      <div class="hero-copy">
+        <p class="eyebrow">SOFTWARE DEVELOPER</p>
+        <h1 id="intro-title">금융 데이터를<br><span>쓰이는 화면으로.</span></h1>
+        <p class="intro">개발자 최윤하입니다. 결제 데이터를 분석 리포트로 연결하고, 투자 정보의 근거를 확인할 수 있는 화면을 만들었습니다.</p>
+        <a class="button button-primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="hero-art" role="img" aria-label="거래 데이터에서 분석 API를 거쳐 사용자 화면으로 이어지는 개발 영역">
+        <span class="art-caption">DATA TO INTERFACE</span>
+        <div class="art-orbit" aria-hidden="true"></div>
+        <div class="art-node node-data" aria-hidden="true"><span class="node-dot"></span>거래 데이터</div>
+        <div class="art-node node-api" aria-hidden="true"><span class="node-dot"></span>분석 API</div>
+        <div class="art-node node-ui" aria-hidden="true"><span class="node-dot"></span>사용자 화면</div>
+      </div>
+    </section>
+
+    <section class="shell projects" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">프로젝트</h2>
+        <p>금융 서비스 · AI 해커톤 · 데이터 연구</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project" id="wooriduri">
+          <div class="project-cover duri-cover" role="img" aria-label="우리두리정산 분석 흐름. 결제·정산 데이터에서 ETL과 분석 API를 거쳐 은행 담당자 리포트로 이어집니다.">
+            <div class="duri-diagram" aria-hidden="true">
+              <div class="diagram-title"><span class="diagram-dot"></span> 우리두리정산</div>
+              <div class="diagram-steps">
+                <div><strong>결제·정산</strong><span>거래 데이터</span></div>
+                <span class="diagram-arrow">→</span>
+                <div><strong>ETL</strong><span>정제 · 집계</span></div>
+                <span class="diagram-arrow">→</span>
+                <div><strong>분석 API</strong><span>리포트 · 채팅</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <p class="eyebrow">금융 IT · 팀 프로젝트</p>
+            <h3>우리두리정산</h3>
+            <p>플랫폼 주문과 PG 결제를 대조하고, 은행이 판매대금과 수수료를 분리 지급하는 B2B 정산 서비스입니다.</p>
+            <ul class="tags" aria-label="사용 기술"><li>React</li><li>FastAPI</li><li>Python</li><li>Spring Boot</li></ul>
+            <details>
+              <summary>담당한 작업 <span class="summary-icon" aria-hidden="true"></span></summary>
+              <div class="project-detail">
+                <p>은행 담당자용 금융 리포트의 채팅 입력·결과 화면을 개선했습니다. 분석 서비스에서는 카드결제 상세통계와 리포트 로직을 수정하고 ETL 테스트를 함께 손봤습니다.</p>
+                <div class="project-links"><a href="https://github.com/woori-duri/frontend/pull/43">화면 변경 PR ↗</a><a href="https://github.com/woori-duri/ai-analytics/pull/15">분석 변경 PR ↗</a></div>
+              </div>
+            </details>
+            <a class="text-link" href="https://github.com/woori-duri">프로젝트 GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project" id="won-attack">
+          <div class="project-cover won-cover">
+            <div class="won-caption" aria-hidden="true"><span>WON ATTACK</span><strong>주장별<br>사실 검증</strong></div>
+            <img src="./assets/won-check.jpg" width="558" height="934" alt="WON ATTACK 시연 화면. 주장별 검증 결과와 공시 근거가 표시됩니다.">
+          </div>
+          <div class="project-body">
+            <p class="eyebrow">AX 해커톤 · 프론트엔드 단독 담당</p>
+            <h3>WON ATTACK</h3>
+            <p>유튜브 영상의 투자 주장을 공식 공시 자료와 대조하고, 투자자별 위험 설명을 보여주는 서비스입니다.</p>
+            <ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Vite</li></ul>
+            <details>
+              <summary>담당한 작업 <span class="summary-icon" aria-hidden="true"></span></summary>
+              <div class="project-detail">
+                <p>쇼츠 공유 시트부터 주장별 검증 결과와 공식 출처를 보는 MTS 화면까지 구현했습니다. 시연 계정 전환, 리포트 보관함, 가이드 투어를 추가했고 계정 변경 시 이전 화면 상태가 남지 않도록 수정했습니다.</p>
+                <div class="project-links"><a href="https://github.com/won-attack/won-attack/blob/main/frontend/src/App.tsx">프론트엔드 코드 ↗</a></div>
+              </div>
+            </details>
+            <a class="text-link" href="https://github.com/won-attack/won-attack">프로젝트 GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+
+      <article class="research" id="music-research">
+        <div class="research-info">
+          <p class="eyebrow">2024 한국디지털콘텐츠학회 하계종합학술대회 · 공동저자</p>
+          <h3>음원 흥행 예측 연구</h3>
+          <p>멜론 주간차트와 Librosa로 추출한 음원 특성을 활용해 TOP 10 진입을 예측했습니다. 발라드와 댄스를 나눠 모델 성능과 주요 변수를 비교했습니다.</p>
+        </div>
+        <dl class="research-results" aria-label="논문에 보고된 모델의 F1 점수">
+          <div><dt>댄스 <span>Random Forest</span></dt><dd><small>F1</small> 0.471</dd></div>
+          <div><dt>발라드 <span>XGBoost</span></dt><dd><small>F1</small> 0.296</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="shell experience" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading"><h2 id="experience-title">기술 경험</h2></div>
+      <div class="experience-list">
+        <article>
+          <div><p class="eyebrow">BACKEND</p><h3>A/S 제품 조회 API</h3></div>
+          <p>Spring Boot와 JDBC를 사용해 제품 목록·상세 조회를 구현했습니다. 목록 응답에 상세 조회로 이어지는 HATEOAS 링크를 추가했습니다.</p>
+          <a class="text-link" href="https://github.com/kwp6zgnrsh-png/as">저장소 <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <div><p class="eyebrow">FRONTEND</p><h3>WON 실습뱅킹</h3></div>
+          <p>React 뱅킹 데모에서 홈의 최근 거래 목록과 상세 화면, 계좌 영역 클릭 동작, 알림 화면을 개선했습니다.</p>
+          <a class="text-link" href="https://github.com/GOSERA0204/one-banking-final">저장소 <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><p class="eyebrow">CONTACT</p><h2>최윤하</h2></div>
+      <a class="button button-primary" href="https://github.com/yunha21">GitHub 프로필 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
