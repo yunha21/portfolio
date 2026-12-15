@@ -495,7 +495,10 @@ figcaption, .caption { color: var(--muted); font-size: 0.875rem; line-height: 1.
 .bar-track { height: 0.625rem; border-radius: 1rem; background: var(--border); }
 .bar-fill { display: block; height: 100%; border-radius: inherit; background: var(--muted); }
 .bar-fill--after { width: 8.52%; background: var(--blue); }
-.benchmark .caption { grid-column: 1 / -1; }
+.benchmark .caption, .benchmark-contribution { grid-column: 1 / -1; }
+.benchmark-contribution { color: var(--body); font-size: 0.9375rem; }
+.benchmark-contribution strong { color: var(--heading); margin-right: 0.375rem; }
+.placeholder { color: var(--muted); }
 .outcome-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .outcome-metrics dd { font-size: clamp(1.5rem, 3vw, 2.25rem); }
 .dataset-result { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--divider); }
