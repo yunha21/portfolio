@@ -61,6 +61,14 @@
         <div class="detail-content">
           <p>우리두리정산은 은행이 플랫폼과 입점사 사이의 판매대금을 정산·지급하고, 각 참여자가 처리 내역을 확인하는 통합 정산 서비스입니다. 플랫폼 주문과 PG 결제를 대조하고 판매대금과 수수료를 분리 지급합니다.</p>
           <p>주문·결제·지급 데이터가 여러 시스템에 흩어져 있으면 플랫폼의 매출과 취소율 변화를 한눈에 확인하기 어렵습니다. 저는 결제·정산·입금 데이터를 은행 정보계에 적재하고, 담당자가 분석에 활용할 수 있도록 API와 리포트 화면을 연결했습니다.</p>
+            <figure class="evidence artifact overview-screen">
+              <a href="../assets/wooriduri-bank-login.png" data-zoom>
+                <img src="../assets/wooriduri-bank-login.png" width="2816" height="1658" loading="lazy" alt="우리두리정산 은행 업무 콘솔의 은행 담당자 로그인 화면">
+                <span class="zoom-label" aria-hidden="true">확대 ↗</span>
+                <span class="sr-only"> 이미지 확대</span>
+              </a>
+              <figcaption>은행 담당자가 정산·분석 업무에 접속하는 실제 로그인 화면.</figcaption>
+            </figure>
         </div>
       </section>
 
@@ -87,7 +95,7 @@
           <h3>담당 영역 · 정보계 ETL → 분석 API → 은행 리포트</h3>
           <figure class="evidence artifact">
               <a href="../assets/wooriduri-etl-design.png" data-zoom>
-                <img src="../assets/wooriduri-etl-design.png" width="916" height="580" loading="lazy" alt="팀 발표 설계도 · 대외계와 정산계의 데이터를 표준화해 분석용 정보계에 적재하는 경로.">
+                <img src="../assets/wooriduri-etl-design.png" width="1142" height="740" loading="lazy" alt="팀 발표 설계도 · 대외계와 정산계의 데이터를 표준화해 분석용 정보계에 적재하는 경로.">
                 <span class="zoom-label" aria-hidden="true">확대 ↗</span>
                 <span class="sr-only"> 이미지 확대</span>
               </a>
@@ -311,20 +319,29 @@
               </a>
               <figcaption>팀 발표 설계도 · 자연어 계획 생성, 인자 검증, 분석 도구 실행과 리포트 반환을 연결한 LangGraph 흐름. 원본 우리두리정산 발표 자료 (3).pdf 76쪽.</figcaption>
             </figure>
-            <figure class="evidence artifact">
-              <a href="../assets/wooriduri-ai-report.jpg" data-zoom>
-                <img src="../assets/wooriduri-ai-report.jpg" width="1050" height="622" loading="lazy" alt="우리두리 금융 AI 화면에 표시된 여행 업종 7일 거래 건수 예측 차트와 결제액 감소 요약">
+            <p class="analysis-question"><strong>시연 질문</strong> “최근 한 달 결제금액이 가장 크게 감소한 업종을 골라 일별 결제 추이와 향후 7일 전망을 보여줘.” 기간 비교, 결제금액 감소 조건에 따른 업종 선정, 일별 추이와 미래 예측을 조합한 요청입니다.</p>
+            <figure class="evidence artifact analysis-screen">
+              <a href="../assets/wooriduri-ai-request.png" data-zoom>
+                <img src="../assets/wooriduri-ai-request.png" width="2816" height="1668" loading="lazy" alt="자연어 질문 제출 후 금융 데이터 분석이 진행되는 은행 리포트">
                 <span class="zoom-label" aria-hidden="true">확대 ↗</span>
                 <span class="sr-only"> 이미지 확대</span>
               </a>
-              <figcaption>팀 서비스 시연 · 최근 한 달 결제액이 가장 많이 줄어든 업종의 일별 추이와 7일 전망을 요청했습니다. 업종별 결제액 비교로 여행 업종을 선택한 뒤, 거래 추이와 7일 거래 건수 예측을 분석했습니다. 화면에는 예측 차트와 결제액 감소 폭이 보입니다. 원본 [B반 1팀]우리두리정산_프로젝트 산출물.xlsx의 xl/media/image29.jpg.</figcaption>
+              <figcaption><strong>자연어 분석 요청 및 실행</strong> · 요청 문장과 데이터 기준일, 분석 진행 상태를 표시합니다.</figcaption>
+            </figure>
+            <figure class="evidence artifact analysis-screen">
+              <a href="../assets/wooriduri-ai-result.png" data-zoom>
+                <img src="../assets/wooriduri-ai-result.png" width="2816" height="1668" loading="lazy" alt="자연어 질문과 여행 업종 결제금액 127,120,200원, 증감률 −22.18%가 함께 표시된 금융 AI 분석 결과">
+                <span class="zoom-label" aria-hidden="true">확대 ↗</span>
+                <span class="sr-only"> 이미지 확대</span>
+              </a>
+              <figcaption><strong>금융 데이터 기반 분석 결과</strong> · 두 기간을 비교해 여행 업종을 선정했습니다. 화면에 표시된 결제금액 합계는 127,120,200원, 증감률은 −22.18%입니다.</figcaption>
             </figure>
 
             <div class="study-layout">
               <dl class="findings">
                 <div><dt>구현 목적</dt><dd>은행 담당자의 자연어 질문을 조회 권한과 계산 규칙이 적용된 통계·ML 분석에 연결했습니다.</dd></div>
                 <div><dt>설계와 구현</dt><dd>Planner가 대상·기간·지표를 구조화된 계획으로 반환하면 FastAPI에서 허용된 도구와 인자를 검증합니다. 도구가 계산한 결과를 React 리포트에 전달합니다. 원격 Planner 장애 시 미리 정의한 추천 질문만 로컬 계획으로 처리하고 대체 처리 여부를 응답에 남깁니다.</dd></div>
-                <div class="achievement"><dt>구현 결과 및 검증 근거</dt><dd>서비스 시연에서 업종 비교와 거래 추이, 7일 예측을 한 질문으로 요청하고 같은 리포트에서 확인했습니다. 별도 노트북은 Planner의 구조화 응답과 복합 도구 실행을 기록했습니다. 평가기 테스트 코드는 입력 규격, 표본 선택, 점수 계산, 모의 DB 비율 검산을 확인하도록 작성했습니다.</dd></div>
+                <div class="achievement"><dt>구현 결과 및 검증 근거</dt><dd>서비스 시연에서는 기간 비교 결과와 선정 업종의 결제금액·증감률을 질문과 함께 확인할 수 있습니다. 별도 노트북은 Planner의 구조화 응답과 복합 도구 실행을 기록했습니다. 평가기 테스트 코드는 입력 규격, 표본 선택, 점수 계산, 모의 DB 비율 검산을 확인하도록 작성했습니다.</dd></div>
               </dl>
             </div>
             <p><a class="text-link" href="https://github.com/woori-duri/ai-analytics/blob/main/tests/test_financial_planner_evaluation.py">Planner 평가기 테스트 ↗</a> · <a class="text-link" href="https://github.com/woori-duri/ai-analytics/blob/main/src/analytics/api/financial_chat.py">채팅 API와 장애 대응 코드 ↗</a></p>
@@ -500,12 +517,12 @@ KPI: 8
           <article class="editorial-row editorial-row--reverse">
             <div><h3>추천 질문과 금융 AI 분석</h3><p>추천 질문에서 기간·대상·지표를 먼저 확인하고, 결과를 본 뒤 같은 입력 영역에서 분석을 이어갈 수 있습니다. 최근 한 달 결제액이 가장 많이 줄어든 업종의 일별 추이와 향후 7일 전망을 확인하는 시연입니다.</p></div>
             <figure class="evidence">
-              <a href="../assets/wooriduri-ai-report.jpg" data-zoom>
-                <img src="../assets/wooriduri-ai-report.jpg" width="1050" height="622" loading="lazy" alt="금융 AI 분석 결과의 전망 차트와 후속 질문 입력창">
+              <a href="../assets/wooriduri-ai-result-charts.png" data-zoom>
+                <img src="../assets/wooriduri-ai-result-charts.png" width="2816" height="1668" loading="lazy" alt="여행 업종의 결제금액 차이와 두 기간의 결제금액 합계를 비교하는 막대 차트">
                 <span class="zoom-label" aria-hidden="true">확대 ↗</span>
                 <span class="sr-only"> 이미지 확대</span>
               </a>
-              <figcaption>팀 서비스 시연 화면 · 금융 AI 전망 결과와 후속 질문 입력. 원본 wooriduri-ai-report.jpg.</figcaption>
+              <figcaption>팀 서비스 시연 화면 · 여행 업종의 결제금액 차이와 기간별 결제금액 비교.</figcaption>
             </figure>
           </article>
         </div>
