@@ -1,7 +1,14 @@
 # 최윤하 포트폴리오
 
-우리두리정산, WON ATTACK, 음원 흥행 예측 연구와 개발 경험을 소개하는 정적 웹사이트입니다. 페이지 내용은 `index.html`, 스타일은 `style.css`에 있습니다.
+우리두리정산과 WON ATTACK에서 구현한 기능과 문제 해결 과정을 소개하는 정적 웹사이트입니다. [포트폴리오 웹사이트](https://yunha21.github.io/portfolio/)
 
-[포트폴리오 웹사이트](https://yunha21.github.io/portfolio/)
+## 파일 구성
 
-로컬에서는 `index.html`을 브라우저에서 열어 미리 볼 수 있습니다. GitHub Pages는 `main` 브랜치의 루트를 게시합니다.
+- `index.html`에 프로젝트 요약, 그 외 작업, 자기소개를 배치합니다.
+- `projects/`의 개별 HTML에 구현 과정, 화면, 아키텍처, 검증 결과를 작성합니다.
+- `assets/`에 실제 프로젝트 이미지와 검증 자료를 관리합니다. 상세 페이지에서 `data-zoom`이 붙은 이미지 링크는 확대 창을 엽니다.
+- `style.css`에서 디자인 토큰과 공통 스타일을 관리하고, `site.js`에서 상세 목차와 이미지 확대를 처리합니다.
+
+## 미리보기와 배포
+
+`index.html`을 브라우저에서 열거나 저장소 루트에서 `python3 -m http.server 8000`을 실행해 [로컬 미리보기](http://localhost:8000/)를 엽니다. 별도의 빌드 단계 없이 GitHub Pages가 `main` 브랜치의 루트를 게시합니다. 기존 `projects/` 주소에서 각 상세 페이지에 직접 접근할 수 있습니다.
