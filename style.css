@@ -309,6 +309,9 @@ code { font-size: 0.88em; }
 .about-inner p { max-width: 43rem; }
 
 .site-footer { padding-block: 1.25rem; border-top: 1px solid var(--border); }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 1.25rem; }
+.about-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.5rem; }
+.about-links .text-link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; }
 
 .detail { padding-top: 2rem; }
 .detail-intro {
