@@ -139,12 +139,12 @@
             <p class="eyebrow">CASE 01</p>
             <h3 id="settlement-title">정산 ETL 재실행 시 중복 집계 방지</h3>
             <figure class="evidence artifact">
-              <a href="../assets/wooriduri-analytics-erd.png" data-zoom>
-                <img src="../assets/wooriduri-analytics-erd.png" width="1596" height="968" loading="lazy" alt="팀 DB 설계 · 정보계 영역 발췌. 결제·정산·입금 원천과 입점사 일별 집계의 저장 구조를 확인할 수 있습니다.">
+              <a href="../assets/wooriduri-analytics-erd.svg" data-zoom>
+                <img src="../assets/wooriduri-analytics-erd.svg" width="1200" height="812" loading="lazy" alt="정보계 적재 테이블 4개의 구조. 결제 원천 analytics_payment, 정산·지급 원천 analytics_settlement, 입금 원천 analytics_deposit, 입점사 일별 집계 analytics_merchant_daily. 재적재 시 중복을 막는 PK·UK와 source_revision, source_lineage, loaded_at 컬럼을 강조했고, 결제와 정산 지급이 일별 집계로 이어집니다.">
                 <span class="zoom-label" aria-hidden="true">확대 ↗</span>
                 <span class="sr-only"> 이미지 확대</span>
               </a>
-              <figcaption>팀 DB 설계 · 정보계 영역 발췌. 결제·정산·입금 원천과 입점사 일별 집계의 저장 구조를 확인할 수 있습니다. 팀 발표 자료 54쪽.</figcaption>
+              <figcaption>정보계 적재 테이블 구조 · 팀 DDL을 바탕으로 다시 그렸습니다. 재적재 때 중복을 막는 고유 키와 변경 추적 컬럼을 파란색으로 표시했습니다. <a class="text-link" href="https://github.com/woori-duri/backend/blob/3101e862185a0fc5af6f4a14fb55f0cd4972b526/mysql/init/bank/init.sql">init.sql ↗</a></figcaption>
             </figure>
 
             <div class="study-layout">
