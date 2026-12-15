@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AX 해커톤 WON ATTACK에서 최윤하가 구현한 React 프론트엔드, 쇼츠 공유, 근거 검증 화면과 리포트 보관함을 소개합니다.">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>WON ATTACK | 최윤하 포트폴리오</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">Y</span><span>최윤하</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="../#projects">프로젝트</a>
+        <a href="../#experience">기술 경험</a>
+        <a class="nav-github" href="https://github.com/yunha21">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell case-study">
+    <a class="text-link" href="../#won-attack"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+    <header class="case-hero">
+      <div>
+        <p class="eyebrow">우리WON 청년 IT 아카데미 · AX 해커톤</p>
+        <h1>WON ATTACK</h1>
+        <p class="case-lede">투자 영상에는 실적 수치와 주장, 미래 예측이 섞여 있습니다. 팀은 영상의 주장을 공식 공시와 대조하는 시연 서비스를 만들었고, 저는 사용자가 쇼츠를 공유한 뒤 <strong>어떤 근거로 판정했는지, 내 투자 상황에서는 무엇을 살펴봐야 하는지</strong> 확인하는 모바일 웹 흐름을 구현했습니다.</p>
+      </div>
+      <aside class="case-role" aria-label="내 담당 범위">
+        <h2>프론트엔드 단독 담당</h2>
+        <p>쇼츠 탐색·공유 화면과 가이드 투어<br>분석 로딩·오류·결과 화면<br>시연 계정 전환과 리포트 보관함</p>
+        <ul class="tags" aria-label="담당 기능의 기술 스택"><li>React</li><li>TypeScript</li><li>Vite</li></ul>
+      </aside>
+    </header>
+
+    <section class="case-section" aria-labelledby="demo-title">
+      <h2 id="demo-title">쇼츠 공유부터 리포트까지</h2>
+      <div class="case-gallery">
+        <figure>
+          <img src="../assets/won-share.png" width="494" height="953" loading="lazy" alt="시연 쇼츠의 공유 메뉴에서 WON MTS를 선택하는 화면">
+          <figcaption>공유 시트에서 WON MTS 선택</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/won-check.jpg" width="558" height="934" loading="lazy" alt="주장마다 검증 상태, 검증 이유, 공식 공시 링크를 표시한 리포트 화면">
+          <figcaption>주장별 판정과 공식 공시 출처 확인</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/won-risk.png" width="485" height="959" loading="lazy" alt="가상 시연 계정의 투자 성향과 보유 비중을 반영한 위험 설명 화면">
+          <figcaption>가상 계정의 보유 비중에 맞춘 위험 설명</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="implementation-title">
+      <h2 id="implementation-title">직접 구현한 내용</h2>
+      <div class="case-blocks">
+        <article class="case-block">
+          <h3>영상과 계정을 분석 요청에 연결</h3>
+          <p>발표 시연용 쇼츠 탐색과 공유 시트를 React로 만들었습니다. WON MTS를 선택하면 고른 영상과 시연 계정을 분석 화면에 넘깁니다. 등록된 실제 영상 경로에는 영상 URL과 사용자 ID를 <code>POST /api/analyze</code>로 보내고, 준비한 시연 영상은 설정에 따라 샘플 응답으로도 확인할 수 있게 구성했습니다.</p>
+          <p>분석 대기 화면과 오류 안내를 구현하고, 첫 시연에서 눌러야 할 곳을 표시하는 가이드 투어를 추가했습니다.</p>
+          <a class="text-link" href="https://github.com/won-attack/won-attack/commit/81d5bf41e08ad0ef9d8cbbc7bcb392c3bd81193d">쇼츠 공유·시연 계정 변경 커밋 <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="case-block">
+          <h3>공시 근거와 계정별 위험 설명을 한 리포트에 표시</h3>
+          <p>백엔드 응답의 상태를 <strong>근거 확인, 근거와 불일치, 근거 부족, 미래 예측</strong>으로 표시했습니다. 각 주장에 검증 이유와 공식 자료 링크를 붙이고, 개인화된 위험 설명은 별도 카드에 배치했습니다.</p>
+          <p class="case-check"><strong>시연 예시</strong> 같은 영상은 주장별 판정과 공식 출처를 동일하게 확인하고, 선택한 가상 계정의 보유 종목과 비중에 따라 다른 위험 설명을 봅니다.</p>
+          <a class="text-link" href="https://github.com/won-attack/won-attack/blob/main/frontend/src/App.tsx#L119-L133">분석 요청과 판정 상태 코드 <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="case-block">
+          <h3>저장한 리포트를 분석 당시 계정으로 복원</h3>
+          <p>같은 영상도 투자자별로 다른 리포트가 만들어지므로 <strong>계정 ID·영상 ID·분석 시각</strong>을 묶어 저장 키로 사용했습니다. 리포트는 브라우저의 <code>localStorage</code>에 저장하고, 보관함에서 다시 열면 분석 당시의 계정과 영상, 리포트 내용을 함께 복원합니다.</p>
+          <a class="text-link" href="https://github.com/won-attack/won-attack/blob/main/frontend/src/App.tsx#L369-L398">리포트 저장·복원 코드 <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <div class="case-end">
+      <a class="button button-primary" href="https://github.com/won-attack/won-attack">팀 프로젝트 GitHub <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="./wooriduri.html">다른 프로젝트 · 우리두리정산 <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+</body>
+</html>
