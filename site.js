@@ -24,6 +24,18 @@ if (document.body.hasAttribute('data-home')) {
   window.addEventListener('hashchange', followLegacyAnchor);
 }
 
+// Open folded case studies when a link or the address bar targets something inside them.
+function revealHashTarget() {
+  const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  const folded = target?.closest('details.study-extra:not([open])');
+  if (folded) {
+    folded.open = true;
+    target.scrollIntoView();
+  }
+}
+revealHashTarget();
+window.addEventListener('hashchange', revealHashTarget);
+
 const toc = document.querySelector('.detail-toc details');
 if (toc) {
   const compact = window.matchMedia('(max-width: 760px)');
