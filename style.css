@@ -865,11 +865,12 @@ body[data-home] .about-inner .caption { margin-top: 0.375rem; }
 }
 
 @media (max-width: 520px) {
-  body[data-home] { --header-height: 5.5rem; }
-  body[data-home] .header-inner { flex-wrap: wrap; align-content: center; gap: 0; }
-  body[data-home] .site-nav { flex-basis: 100%; justify-content: space-between; }
-  body[data-home] .header-inner .brand,
-  body[data-home] .site-nav a { min-height: 2.25rem; }
+  /* The English nav labels need their own row on narrow screens on every page. */
+  :root, body[data-home] { --header-height: 5.5rem; }
+  .header-inner { flex-wrap: wrap; align-content: center; gap: 0; }
+  .site-nav { flex-basis: 100%; justify-content: space-between; }
+  .header-inner .brand,
+  .site-nav a { min-height: 2.25rem; }
 }
 
 .overview-screen { max-width: 46rem; }
