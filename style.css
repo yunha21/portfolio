@@ -429,7 +429,7 @@ code { font-size: 0.88em; }
 
 figcaption, .caption { color: var(--muted); font-size: 0.875rem; line-height: 1.55; }
 .evidence { min-width: 0; }
-.evidence a {
+.evidence > a {
   position: relative;
   display: block;
   overflow: hidden;
@@ -438,6 +438,18 @@ figcaption, .caption { color: var(--muted); font-size: 0.875rem; line-height: 1.
   background: var(--surface);
 }
 .evidence figcaption { margin-top: 0.5rem; }
+.artifact { margin-block: 1rem; }
+.artifact-excerpt summary { cursor: pointer; }
+.artifact-excerpt figure { margin-block: 0.625rem 0; }
+.artifact-excerpt pre {
+  margin-block: 0 0.5rem;
+  overflow-x: auto;
+  padding: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--frame-radius);
+  background: var(--surface);
+  font-size: 0.8125rem;
+}
 .zoom-label {
   position: absolute;
   right: 0.5rem;
