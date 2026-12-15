@@ -40,26 +40,24 @@
 
       <div class="showcases">
         <article class="showcase" id="wooriduri" aria-labelledby="wooriduri-title">
-          <figure class="showcase-media desktop-stage">
-            <div class="browser-frame">
-              <div class="browser-label" aria-hidden="true"><span class="browser-dots"></span>정산분석 / 리포트</div>
-              <img src="./assets/wooriduri-card-report.jpg" width="1050" height="622" fetchpriority="high" alt="우리두리정산 은행 리포트의 카드사별 이용 비중과 업종별 비교 차트">
-            </div>
-            <figcaption>우리두리정산 · 카드결제 상세 리포트</figcaption>
-          </figure>
-          <div class="showcase-copy">
-            <p class="eyebrow">01 <span aria-hidden="true">/</span> FINTECH · DATA ENGINEERING · AI</p>
+          <header class="showcase-copy">
+            <p class="eyebrow">01 <span aria-hidden="true">/</span> FINTECH · BACKEND · AI</p>
             <h3 id="wooriduri-title">우리두리정산</h3>
-            <p class="showcase-lede">은행이 플랫폼과 입점사 사이의 판매대금을 정산·지급하고 거래를 분석하는 B2B 서비스입니다.</p>
-            <p>정보계 ETL부터 거래 예측 연동, 결제 통계·자연어 분석 API, 은행 리포트까지 구현했습니다.</p>
+            <p class="showcase-lede">은행 중심의 B2B 통합 정산 및 AI 금융 데이터 분석 서비스</p>
             <dl class="showcase-highlights showcase-highlights--text">
-              <div><dt>담당 역할</dt><dd>금융 데이터 분석 시스템</dd></div>
+              <div><dt>담당 역할</dt><dd>금융 데이터 분석 · 백엔드</dd></div>
               <div><dt>프로젝트</dt><dd>2026.11–12 · 4인 팀</dd></div>
             </dl>
+          </header>
+          <figure class="showcase-media showcase-media--desktop">
+            <img src="./assets/wooriduri-ai-report.jpg" width="1050" height="622" fetchpriority="high" alt="금융 AI가 결제액 감소 폭을 요약하고 여행 업종의 향후 7일 거래 건수 전망을 차트로 보여주는 리포트">
+            <figcaption>최근 한 달 결제액이 가장 많이 줄어든 업종의 거래 추이와 7일 전망을 요청한 시연 결과</figcaption>
+          </figure>
+          <div class="showcase-details">
             <ul class="experience-summary">
-              <li>금융 거래 ETL 및 데이터 정합성</li>
-              <li>팀 합성 데이터 구축 및 예측 모델 개발 · 개인 예측 서비스 연동</li>
-              <li>자연어 분석 에이전트 및 LLM 연동</li>
+              <li>금융 거래 ETL 및 데이터 정합성 확보</li>
+              <li>규칙 기반 합성 데이터 구축 및 머신러닝 모델 개발(팀) · 예측 API 연동(개인)</li>
+              <li>자연어 분석 에이전트 및 온프레미스 LLM 연동</li>
             </ul>
             <p class="stack">Python · MySQL · FastAPI · React · Spring Boot</p>
             <a class="text-link showcase-github" href="https://github.com/woori-duri">GitHub ↗</a>
@@ -68,22 +66,28 @@
         </article>
 
         <article class="showcase" id="won-attack" aria-labelledby="won-attack-title" data-reveal>
-          <figure class="showcase-media phone-stage">
-            <div class="phone-pair">
-              <img src="./assets/won-check.jpg" width="558" height="942" loading="lazy" alt="투자 영상의 주장별 판정과 공시 근거를 표시하는 모바일 리포트">
-              <img src="./assets/won-risk.png" width="485" height="959" loading="lazy" alt="시연 계정의 보유 종목을 반영한 개인별 위험 설명">
-            </div>
-            <figcaption>WON ATTACK · 주장별 검증과 계정별 위험 설명</figcaption>
-          </figure>
-          <div class="showcase-copy">
-            <p class="eyebrow">02 <span aria-hidden="true">/</span> FINTECH · AX 해커톤</p>
+          <header class="showcase-copy">
+            <p class="eyebrow">02 <span aria-hidden="true">/</span> FINTECH · BACKEND · AX 해커톤</p>
             <h3 id="won-attack-title">WON ATTACK</h3>
             <p class="showcase-lede">유튜브 투자 영상의 주장을 공식 공시와 대조하고 투자자별 위험 설명을 보여주는 시연 서비스입니다.</p>
             <dl class="showcase-highlights showcase-highlights--text">
               <div><dt>담당 역할</dt><dd>프론트엔드 및 백엔드 개발</dd></div>
               <div><dt>프로젝트</dt><dd>2026.10.28 발표 · 5인 팀</dd></div>
             </dl>
-            <ul class="experience-summary"><li>팀 백엔드 · 기업·기간별 공시 검색과 영상 분석 API</li><li>개인 구현 · 분석 API 연동, 응답 정규화, 오류 처리</li></ul><p class="stack">Spring Boot · ChromaDB · React · TypeScript</p>
+          </header>
+          <figure class="showcase-media showcase-media--mobile">
+            <div class="phone-pair">
+              <img src="./assets/won-check.jpg" width="558" height="942" loading="lazy" alt="투자 영상의 주장별 판정과 공시 근거를 표시하는 모바일 리포트">
+              <img src="./assets/won-risk.png" width="485" height="959" loading="lazy" alt="시연 계정의 보유 종목을 반영한 개인별 위험 설명">
+            </div>
+            <figcaption>WON ATTACK · 주장별 검증과 계정별 위험 설명</figcaption>
+          </figure>
+          <div class="showcase-details">
+            <ul class="experience-summary">
+              <li>팀 백엔드 · 기업·분기별 공시 근거 조회와 기존 분석 API의 유튜브 대본 처리</li>
+              <li>개인 구현 · 실제 분석 요청과 샘플 응답 분기, 영상 ID 정규화, 서버 오류 처리</li>
+            </ul>
+            <p class="stack">Spring Boot · ChromaDB · React · TypeScript</p>
             <a class="text-link showcase-github" href="https://github.com/won-attack/won-attack">GitHub ↗</a>
             <a class="text-link showcase-link" href="./projects/won-attack.html" aria-label="WON ATTACK 프로젝트 상세 보기">프로젝트 상세 보기 <span class="link-arrow" aria-hidden="true">→</span></a>
           </div>

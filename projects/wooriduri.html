@@ -311,10 +311,33 @@
               </a>
               <figcaption>팀 발표 설계도 · 자연어 계획 생성, 인자 검증, 분석 도구 실행과 리포트 반환을 연결한 LangGraph 흐름. 원본 우리두리정산 발표 자료 (3).pdf 76쪽.</figcaption>
             </figure>
-            <details class="artifact artifact-excerpt">
-              <summary>온프레미스 Planner 분석 계획 JSON</summary>
-              <figure>
-                <pre tabindex="0"><code>[1/5] 최근 7일간 결제 통계를 알려줘.
+            <figure class="evidence artifact">
+              <a href="../assets/wooriduri-ai-report.jpg" data-zoom>
+                <img src="../assets/wooriduri-ai-report.jpg" width="1050" height="622" loading="lazy" alt="우리두리 금융 AI 화면에 표시된 여행 업종 7일 거래 건수 예측 차트와 결제액 감소 요약">
+                <span class="zoom-label" aria-hidden="true">확대 ↗</span>
+                <span class="sr-only"> 이미지 확대</span>
+              </a>
+              <figcaption>팀 서비스 시연 · 최근 한 달 결제액이 가장 많이 줄어든 업종의 일별 추이와 7일 전망을 요청했습니다. 업종별 결제액 비교로 여행 업종을 선택한 뒤, 거래 추이와 7일 거래 건수 예측을 분석했습니다. 화면에는 예측 차트와 결제액 감소 폭이 보입니다. 원본 [B반 1팀]우리두리정산_프로젝트 산출물.xlsx의 xl/media/image29.jpg.</figcaption>
+            </figure>
+
+            <div class="study-layout">
+              <dl class="findings">
+                <div><dt>구현 목적</dt><dd>은행 담당자의 자연어 질문을 조회 권한과 계산 규칙이 적용된 통계·ML 분석에 연결했습니다.</dd></div>
+                <div><dt>설계와 구현</dt><dd>Planner가 대상·기간·지표를 구조화된 계획으로 반환하면 FastAPI에서 허용된 도구와 인자를 검증합니다. 도구가 계산한 결과를 React 리포트에 전달합니다. 원격 Planner 장애 시 미리 정의한 추천 질문만 로컬 계획으로 처리하고 대체 처리 여부를 응답에 남깁니다.</dd></div>
+                <div class="achievement"><dt>구현 결과 및 검증 근거</dt><dd>서비스 시연에서 업종 비교와 거래 추이, 7일 예측을 한 질문으로 요청하고 같은 리포트에서 확인했습니다. 별도 노트북은 Planner의 구조화 응답과 복합 도구 실행을 기록했습니다. 평가기 테스트 코드는 입력 규격, 표본 선택, 점수 계산, 모의 DB 비율 검산을 확인하도록 작성했습니다.</dd></div>
+              </dl>
+            </div>
+            <p><a class="text-link" href="https://github.com/woori-duri/ai-analytics/blob/main/tests/test_financial_planner_evaluation.py">Planner 평가기 테스트 ↗</a> · <a class="text-link" href="https://github.com/woori-duri/ai-analytics/blob/main/src/analytics/api/financial_chat.py">채팅 API와 장애 대응 코드 ↗</a></p>
+            <div class="verification">
+              <h4>Planner와 Tool Calling 실행 근거</h4>
+              <dl class="findings">
+                <div><dt>Planner JSON</dt><dd>7일 결제 통계 질문에서 <code>action: analyze</code>를 반환했습니다. <code>get_statistics</code>에 2026-11-23~29를 전달하고 출력 유형으로 <code>kpi</code>를 지정했습니다.</dd></div>
+                <div><dt>Tool Calling</dt><dd>별도의 30일 결제 통계·이상징후 질문에서 <code>get_statistics</code>와 <code>detect_anomalies</code>가 각각 <code>success</code>를 반환했습니다. 합성 거래 CSV 실행에서 KPI 8개와 표 2개가 나왔습니다.</dd></div>
+              </dl>
+              <details class="artifact artifact-excerpt">
+                <summary>온프레미스 Planner 분석 계획 JSON</summary>
+                <figure>
+                  <pre tabindex="0"><code>[1/5] 최근 7일간 결제 통계를 알려줘.
 전체 응답 시간: 1.171 초
 LLM 추론 시간: 0.641 초
 기타 처리 시간: 0.529 초
@@ -334,13 +357,13 @@ LLM 추론 시간: 0.641 초
   ],
   &quot;message&quot;: null
 }</code></pre>
-                <figcaption>팀 노트북의 연결 검증 실행 출력 · 7일 결제 통계 질문이 조회 기간과 KPI를 지정한 구조화 계획으로 반환됐습니다. <a class="text-link" href="https://github.com/woori-duri/ai-analytics/blob/main/training-data/notebooks/15_financial_llm.ipynb">15_financial_llm.ipynb ↗</a></figcaption>
-              </figure>
-            </details>
-            <details class="artifact artifact-excerpt">
-              <summary>질문과 Tool Calling 실행 결과</summary>
-              <figure>
-                <pre tabindex="0"><code>질문: 최근 30일간 결제 통계와 이상징후를 함께 분석해 줘.
+                  <figcaption>팀 노트북의 연결 검증 실행 출력 · 7일 결제 통계 질문이 조회 기간과 KPI를 지정한 구조화 계획으로 반환됐습니다. <a class="text-link" href="https://github.com/woori-duri/ai-analytics/blob/main/training-data/notebooks/15_financial_llm.ipynb">15_financial_llm.ipynb ↗</a></figcaption>
+                </figure>
+              </details>
+              <details class="artifact artifact-excerpt">
+                <summary>질문과 Tool Calling 실행 결과</summary>
+                <figure>
+                  <pre tabindex="0"><code>질문: 최근 30일간 결제 통계와 이상징후를 함께 분석해 줘.
 처리 상태: success
 소요 시간: 2.311 초
 답변: 분석 요청 2개 중 2개를 완료했습니다. 원승인 결제금액 481,246,756원, 거래 1,519건입니다.
@@ -372,19 +395,10 @@ KPI: 8
     }
   ]
 }</code></pre>
-                <figcaption>팀 통합 노트북의 합성 CSV 실행 출력 · 결제 통계와 이상징후 도구 2개가 성공하고 KPI 8개와 표 2개가 반환됐습니다. <a class="text-link" href="https://github.com/woori-duri/ai-analytics/blob/main/training-data/notebooks/15_financial_llm.ipynb">15_financial_llm.ipynb ↗</a></figcaption>
-              </figure>
-            </details>
-
-            <div class="study-layout">
-              <dl class="findings">
-                <div><dt>구현 목적</dt><dd>은행 담당자의 자연어 질문을 조회 권한과 계산 규칙이 적용된 통계·ML 분석에 연결했습니다.</dd></div>
-                <div><dt>설계와 구현</dt><dd>Planner가 대상·기간·지표를 구조화된 계획으로 반환하면 FastAPI에서 허용된 도구와 인자를 검증합니다. 도구가 계산한 결과를 React 리포트에 전달합니다. 원격 Planner 장애 시 미리 정의한 추천 질문만 로컬 계획으로 처리하고 대체 처리 여부를 응답에 남깁니다.</dd></div>
-                <div class="achievement"><dt>결과</dt><dd>평가기 테스트 코드는 레거시·현재 입력 규격, 표본 선택, 점수 계산, 모의 DB 비율 검산과 계측을 대상으로 합니다.</dd></div>
-              </dl>
-
+                  <figcaption>팀 통합 노트북의 합성 CSV 실행 출력 · 결제 통계와 이상징후 도구 2개가 성공하고 KPI 8개와 표 2개가 반환됐습니다. <a class="text-link" href="https://github.com/woori-duri/ai-analytics/blob/main/training-data/notebooks/15_financial_llm.ipynb">15_financial_llm.ipynb ↗</a></figcaption>
+                </figure>
+              </details>
             </div>
-            <p><a class="text-link" href="https://github.com/woori-duri/ai-analytics/blob/main/tests/test_financial_planner_evaluation.py">Planner 평가기 테스트 ↗</a> · <a class="text-link" href="https://github.com/woori-duri/ai-analytics/blob/main/src/analytics/api/financial_chat.py">채팅 API와 장애 대응 코드 ↗</a></p>
           </article>
 
           <article class="study" id="inference" aria-labelledby="inference-title">
